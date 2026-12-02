@@ -1,0 +1,313 @@
+/*! © 2026 Enrique Villegas. All rights reserved. */
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --text-2xs: 11px;
+  --text-2xs--line-height: 16px;
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 13px;
+  --text-sm--line-height: 20px;
+  --text-base: 14px;
+  --text-base--line-height: 20px;
+  --text-lg: 16px;
+  --text-lg--line-height: 24px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-hover: var(--hover);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-crit: var(--crit);
+  --color-crit-soft: var(--crit-soft);
+  --shadow-card: var(--card-shadow);
+  --shadow-pop: var(--pop-shadow);
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@theme inline {
+  --color-accent-2: var(--accent-2);
+  --color-panel: var(--panel);
+  --shadow-lift: var(--lift-shadow);
+  --shadow-glow: var(--glow-shadow);
+}
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #07080b;
+  --surface: #0e1015;
+  --panel: #0e1015;
+  --raised: #151821;
+  --hover: #1a1e28;
+  --line: #1c2029;
+  --line-strong: #2a303c;
+  --ink: #edeff3;
+  --muted: #868fa0;
+  --accent: #3dd6f0;
+  --accent-2: #8b7cf6;
+  --accent-soft: rgb(61 214 240 / 0.1);
+  --accent-ink: #021e25;
+  --series-compare: #6f7787;
+  --ok: #3ddc97;
+  --ok-soft: rgb(61 220 151 / 0.11);
+  --warn: #f5b83d;
+  --warn-soft: rgb(245 184 61 / 0.11);
+  --crit: #ff6b6b;
+  --crit-soft: rgb(255 107 107 / 0.11);
+  --hairline: rgb(255 255 255 / 0.045);
+  --card-shadow: inset 0 1px 0 var(--hairline), 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -16px rgb(0 0 0 / 0.7);
+  --lift-shadow: inset 0 1px 0 var(--hairline), 0 2px 4px rgb(0 0 0 / 0.4), 0 18px 40px -18px rgb(0 0 0 / 0.85);
+  --pop-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 0 0 1px rgb(0 0 0 / 0.35), 0 24px 48px -12px rgb(0 0 0 / 0.75);
+  --glow-shadow: 0 0 0 1px rgb(61 214 240 / 0.35), 0 0 24px -4px rgb(61 214 240 / 0.35);
+  --glow: rgb(61 214 240 / 0.07);
+  --glow-2: rgb(139 124 246 / 0.06);
+  --grid-dot: rgb(255 255 255 / 0.035);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --panel: #ffffff;
+  --raised: #f2f4f7;
+  --hover: #ebeef2;
+  --line: #e5e8ed;
+  --line-strong: #d3d8e0;
+  --ink: #0f1218;
+  --muted: #5d6676;
+  --accent: #0b84a5;
+  --accent-2: #6d5ce8;
+  --accent-soft: rgb(11 132 165 / 0.09);
+  --accent-ink: #ffffff;
+  --series-compare: #a6aebb;
+  --ok: #05875d;
+  --ok-soft: rgb(5 135 93 / 0.09);
+  --warn: #b25a07;
+  --warn-soft: rgb(178 90 7 / 0.09);
+  --crit: #d92d2d;
+  --crit-soft: rgb(217 45 45 / 0.08);
+  --hairline: rgb(255 255 255 / 0.9);
+  --card-shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 2px 8px -2px rgb(16 24 40 / 0.04);
+  --lift-shadow: 0 2px 4px rgb(16 24 40 / 0.05), 0 16px 32px -12px rgb(16 24 40 / 0.16);
+  --pop-shadow: 0 0 0 1px rgb(16 24 40 / 0.05), 0 20px 40px -12px rgb(16 24 40 / 0.22);
+  --glow-shadow: 0 0 0 1px rgb(11 132 165 / 0.35), 0 0 20px -6px rgb(11 132 165 / 0.35);
+  --glow: rgb(11 132 165 / 0.06);
+  --glow-2: rgb(109 92 232 / 0.05);
+  --grid-dot: rgb(15 18 24 / 0.05);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(900px 480px at 18% -160px, var(--glow-2), transparent 70%),
+    radial-gradient(1100px 520px at 78% -200px, var(--glow), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: -0.003em;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* A faint dot grid behind the app, fading out toward the bottom: the "control room" texture. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, black, transparent 520px);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Brand gradient text, for the few places that carry the identity. */
+.text-brand {
+  background: linear-gradient(100deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Card sheen: a 1px top highlight that fades to the sides, like light catching an edge. */
+.sheen {
+  position: relative;
+}
+.sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0 12% auto;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ink) 14%, transparent), transparent);
+  opacity: 0.6;
+}
+
+.kicker {
+  font-size: 10.5px;
+  line-height: 14px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes digit-in {
+  from {
+    transform: translateY(0.35em);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.digit-in {
+  display: inline-block;
+  animation: digit-in 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes live-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+.live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  animation: live-pulse 2s ease-out infinite;
+}
+
+@keyframes rise-in {
+  from {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.rise-in {
+  animation: rise-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes row-in {
+  from {
+    background: var(--accent-soft);
+  }
+  to {
+    background: transparent;
+  }
+}
+.row-in {
+  animation: row-in 1.4s ease-out;
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.skeleton {
+  background: var(--raised);
+  border-radius: 6px;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* Printing and "Save as PDF": just the page content, with charts kept in color. */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body {
+    background: #fff;
+  }
+  body::before {
+    display: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .break-inside-avoid {
+    break-inside: avoid;
+  }
+}
